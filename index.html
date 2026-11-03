@@ -47,16 +47,15 @@ phone number, location or contact list.</li>
 <li>Your settings stay on your device.</li>
 <li>This version of the app <strong>does not show ads</strong> and does not use any
 advertising service or advertising identifier.</li>
-<li>To adjust some app settings remotely, the app uses Firebase Remote Config from Google,
-which receives limited technical information described in section 4.</li>
+<li>To adjust some app settings remotely, each time you open the app it downloads a small public
+settings file hosted on GitHub. Like any web request, this reveals your IP address to GitHub
+(section 4). No other data about you is sent.</li>
 </ul>
 <h2>1a. Personal data we collect, how we use it and who receives it</h2>
 <table>
 <thead><tr><th>Data</th><th>Collected by</th><th>Purpose</th><th>Shared with</th><th>Retention</th></tr></thead>
 <tbody>
-<tr><td>Random per-installation identifier (Firebase installation ID)</td><td>Firebase SDK in the app</td><td>Deliver remote settings (app functionality)</td><td>Google (Firebase)</td><td>Until the app is uninstalled or the ID is reset; managed by Google</td></tr>
-<tr><td>Device and system information: country, language, time zone, OS version, app package name, app version, SDK version</td><td>Firebase SDK in the app</td><td>Deliver remote settings (app functionality)</td><td>Google (Firebase)</td><td>Managed by Google under its policy</td></tr>
-<tr><td>IP address (sent automatically with every network request)</td><td>Received by Google servers</td><td>Deliver the request and protect the service</td><td>Google (Firebase)</td><td>Managed by Google under its policy</td></tr>
+<tr><td>IP address (sent automatically with the request for the settings file)</td><td>Received by GitHub servers</td><td>Deliver the settings file (app functionality)</td><td>GitHub, Inc.</td><td>Managed by GitHub under its policy; we do not receive or store it</td></tr>
 <tr><td>App settings and counters (arrow style, mode, board position, language, open counter)</td><td>The app, on your device only</td><td>Make the app work the way you set it</td><td>Nobody &mdash; never leaves your device</td><td>Until you clear app data or uninstall</td></tr>
 </tbody>
 </table>
@@ -78,7 +77,7 @@ runs, with Clear and Stop buttons.</td></tr>
 <tr class="odd"><td>Notifications</td>
 <td>To show that notification (Android 13 and later).</td></tr>
 <tr class="even"><td>Internet</td>
-<td>To load the remote settings described below.</td></tr>
+<td>To download the small settings file described below.</td></tr>
 </tbody>
 </table>
 <p>The app does not use the camera, microphone, location, contacts, storage, accessibility
@@ -96,14 +95,14 @@ of the 8&times;8 board grid you placed, saved separately for portrait and landsc
 or sent anywhere. Uninstalling the app removes all of this.</p>
 <h2>4. Sharing of data with third parties</h2>
 <p>The only recipient of data is the third-party service below. We do not sell personal data, do not share it for advertising, and do not give it to any other party.</p>
-<h3>Firebase Remote Config and Firebase Installations (remote settings)</h3>
-<p>Used to switch app features on or off without releasing a new version. According to
-Google, Remote Config receives your country code, language code, time zone, OS version, the
-app ID and package name, and the SDK version, together with your IP address as part of the
-network request; Firebase Installations creates a random per-installation identifier. This
-does not identify you personally and is not used for advertising. The data is sent to
-Google, which may process it outside your country. More:
-<a href="https://firebase.google.com/support/privacy" class="uri">https://firebase.google.com/support/privacy</a></p>
+<h3>GitHub (remote settings file)</h3>
+<p>Each time the app is opened it downloads a small, public JSON file from GitHub
+(raw.githubusercontent.com). The file contains only on/off switches and numbers that control app
+features; it contains no personal data and is the same for everyone. The request is made over
+HTTPS and sends only a generic app name; GitHub receives your IP address as with any web request
+and may log it under its own privacy statement:
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" class="uri">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a>.
+If the download fails, the app keeps working with built-in defaults.</p>
 <p>We do not sell your personal data, and we do not receive any data that identifies you.</p>
 <h2>5. How information is used, and our legal basis</h2>
 <p>We use this information only to provide the app and keep it working. Where the law of
@@ -119,7 +118,7 @@ any time in Android settings; the overlay will then stop working.</li>
 <li><strong>Rights:</strong> depending on where you live, you may have rights to access,
 correct, delete or restrict the use of personal data, to object to its use, and to complain
 to a data-protection authority. Since we hold no account or personal profile about you,
-there is generally nothing we can look up; the configuration provider above holds the
+there is generally nothing we can look up; the hosting provider above holds the
 limited data it receives. You can also write to us at the contact email above.</li>
 </ul>
 <h2>7. Children</h2>
@@ -127,11 +126,11 @@ limited data it receives. You can also write to us at the contact email above.</
 digital consent), and we do not knowingly collect personal information from them. If you
 believe a child has provided data, contact us and we will help.</p>
 <h2>8. Retention and security</h2>
-<p>We keep no personal data of our own. Data held by the service provider is kept under its
-policy and is encrypted in transit. Settings on your device are protected by Android&rsquo;s
+<p>We keep no personal data of our own. Data held by the hosting provider is kept under its
+policy; the download is encrypted in transit. Settings on your device are protected by Android&rsquo;s
 app sandbox.</p>
 <h2>9. International transfers</h2>
-<p>Google may process the data described in section 4 in countries other than your own,
+<p>GitHub may process the data described in section 4 in countries other than your own,
 under its own safeguards.</p>
 <h2>10. Changes to this policy</h2>
 <p>If we change how the app uses information, for example by adding advertising to this
